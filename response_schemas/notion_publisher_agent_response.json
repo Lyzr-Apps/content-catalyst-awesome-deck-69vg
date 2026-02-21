@@ -1,0 +1,26 @@
+{
+  "agent_name": "Notion Publisher Agent",
+  "agent_id": "69998a592654671e44099329",
+  "description": "Saves the complete content package (blog draft, SEO brief, social posts, visual prompts) to a Notion page/database in the user's workspace",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "notion_page_url": "string",
+    "page_title": "string",
+    "sections_created": [
+      "string"
+    ],
+    "message": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "notion_page_url": "sample string",
+    "page_title": "sample string",
+    "sections_created": [
+      "sample string"
+    ],
+    "message": "sample string"
+  }
+}

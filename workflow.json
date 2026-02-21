@@ -1,0 +1,89 @@
+{
+  "workflow_name": "ContentFlow Pro",
+  "description": "End-to-end content strategy and distribution pipeline: trend research, SEO keyword analysis, blog drafting, social content generation with AI visuals, Notion publishing, and Gmail distribution",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Topic Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "content_strategy_manager",
+      "type": "Agent",
+      "label": "Content Strategy Manager",
+      "nodeCategory": "agent",
+      "agent_id": "69998a162654671e44099325",
+      "is_manager": true,
+      "managed_agents": [
+        "699989d88d37e909decd6d9d",
+        "699989fa07c56565c384b9fb",
+        "699989fa33bee1a8dbeac422"
+      ]
+    },
+    {
+      "id": "trend_research_agent",
+      "type": "Agent",
+      "label": "Trend Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699989d88d37e909decd6d9d",
+      "is_sub_agent": true,
+      "parent_manager": "69998a162654671e44099325"
+    },
+    {
+      "id": "keyword_seo_agent",
+      "type": "Agent",
+      "label": "Keyword & SEO Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699989fa07c56565c384b9fb",
+      "is_sub_agent": true,
+      "parent_manager": "69998a162654671e44099325",
+      "has_knowledge_base": true
+    },
+    {
+      "id": "blog_draft_headline_agent",
+      "type": "Agent",
+      "label": "Blog Draft & Headline Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699989fa33bee1a8dbeac422",
+      "is_sub_agent": true,
+      "parent_manager": "69998a162654671e44099325",
+      "has_knowledge_base": true
+    },
+    {
+      "id": "social_content_generator",
+      "type": "Agent",
+      "label": "Social Content Generator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69998a3d12d8a7706134fee4",
+      "has_image_output": true
+    },
+    {
+      "id": "notion_publisher",
+      "type": "Agent",
+      "label": "Notion Publisher Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69998a592654671e44099329",
+      "has_tools": true,
+      "tools": ["NOTION_CREATE_NOTION_PAGE", "NOTION_ADD_PAGE_CONTENT", "NOTION_INSERT_ROW_DATABASE"]
+    },
+    {
+      "id": "gmail_distribution",
+      "type": "Agent",
+      "label": "Gmail Distribution Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69998a5a07c56565c384ba02",
+      "has_tools": true,
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "content_strategy_manager" },
+    { "source": "content_strategy_manager", "target": "trend_research_agent" },
+    { "source": "content_strategy_manager", "target": "keyword_seo_agent" },
+    { "source": "content_strategy_manager", "target": "blog_draft_headline_agent" },
+    { "source": "content_strategy_manager", "target": "social_content_generator" },
+    { "source": "social_content_generator", "target": "notion_publisher" },
+    { "source": "notion_publisher", "target": "gmail_distribution" }
+  ]
+}

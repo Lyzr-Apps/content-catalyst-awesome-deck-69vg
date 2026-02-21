@@ -1,0 +1,126 @@
+{
+  "app_name": "ContentFlow Pro",
+  "created_at": "2026-02-21",
+  "agents": {
+    "trend_research_agent": {
+      "agent_id": "699989d88d37e909decd6d9d",
+      "name": "Trend Research Agent",
+      "type": "sub_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "capabilities": ["web_search"],
+      "parent_manager": "69998a162654671e44099325"
+    },
+    "keyword_seo_agent": {
+      "agent_id": "699989fa07c56565c384b9fb",
+      "name": "Keyword & SEO Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "capabilities": ["knowledge_base"],
+      "parent_manager": "69998a162654671e44099325",
+      "has_knowledge_base": true,
+      "rag_id": "699989d8e12ce1682030078a",
+      "rag_name": "promptstodollarsbrandcontext5er2"
+    },
+    "blog_draft_headline_agent": {
+      "agent_id": "699989fa33bee1a8dbeac422",
+      "name": "Blog Draft & Headline Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "capabilities": ["knowledge_base"],
+      "parent_manager": "69998a162654671e44099325",
+      "has_knowledge_base": true,
+      "rag_id": "699989d8e12ce1682030078a",
+      "rag_name": "promptstodollarsbrandcontext5er2"
+    },
+    "content_strategy_manager": {
+      "agent_id": "69998a162654671e44099325",
+      "name": "Content Strategy Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "capabilities": ["manager_orchestration"],
+      "managed_agents": [
+        "699989d88d37e909decd6d9d",
+        "699989fa07c56565c384b9fb",
+        "699989fa33bee1a8dbeac422"
+      ]
+    },
+    "social_content_generator": {
+      "agent_id": "69998a3d12d8a7706134fee4",
+      "name": "Social Content Generator Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "capabilities": ["image_output"],
+      "image_output_config": {
+        "model": "dall-e-3",
+        "credential_id": "lyzr_openai"
+      }
+    },
+    "notion_publisher": {
+      "agent_id": "69998a592654671e44099329",
+      "name": "Notion Publisher Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "capabilities": ["composio_tools"],
+      "tool_configs": [
+        {
+          "tool_name": "notion",
+          "tool_source": "composio",
+          "action_names": ["NOTION_CREATE_NOTION_PAGE", "NOTION_ADD_PAGE_CONTENT", "NOTION_INSERT_ROW_DATABASE"],
+          "persist_auth": true
+        }
+      ]
+    },
+    "gmail_distribution": {
+      "agent_id": "69998a5a07c56565c384ba02",
+      "name": "Gmail Distribution Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "capabilities": ["composio_tools"],
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ]
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "699989d8e12ce1682030078a",
+    "rag_name": "promptstodollarsbrandcontext5er2",
+    "display_name": "promptstodollars_brand_context",
+    "description": "Brand context, content audit, and audience insights from promptstodollars.com for content alignment and SEO optimization",
+    "source_url": "https://promptstodollars.com/",
+    "crawl_status": "pending_retry",
+    "used_by_agents": [
+      "699989fa07c56565c384b9fb",
+      "699989fa33bee1a8dbeac422"
+    ]
+  },
+  "response_schemas": {
+    "trend_research_agent": "response_schemas/trend_research_agent_response.json",
+    "keyword_seo_agent": "response_schemas/keyword_seo_agent_response.json",
+    "blog_draft_headline_agent": "response_schemas/blog_draft_headline_agent_response.json",
+    "content_strategy_manager": "response_schemas/content_strategy_manager_response.json",
+    "social_content_generator": "response_schemas/social_content_generator_agent_response.json",
+    "notion_publisher": "response_schemas/notion_publisher_agent_response.json",
+    "gmail_distribution": "response_schemas/gmail_distribution_agent_response.json"
+  },
+  "agent_id_list": [
+    "699989d88d37e909decd6d9d",
+    "699989fa07c56565c384b9fb",
+    "699989fa33bee1a8dbeac422",
+    "69998a162654671e44099325",
+    "69998a3d12d8a7706134fee4",
+    "69998a592654671e44099329",
+    "69998a5a07c56565c384ba02"
+  ]
+}

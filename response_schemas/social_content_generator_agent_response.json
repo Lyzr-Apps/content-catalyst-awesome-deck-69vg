@@ -1,0 +1,52 @@
+{
+  "agent_name": "Social Content Generator Agent",
+  "agent_id": "69998a3d12d8a7706134fee4",
+  "description": "Produces long-form Facebook post, long-form Threads post, and visual content prompts/descriptions for both platforms based on finalized blog content",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "facebook_post": {
+      "text": "string",
+      "hashtags": [
+        "string"
+      ],
+      "cta": "string",
+      "visual_prompt": "string"
+    },
+    "threads_post": {
+      "text": "string",
+      "hashtags": [
+        "string"
+      ],
+      "cta": "string",
+      "visual_prompt": "string"
+    }
+  },
+  "example_response": {
+    "facebook_post": {
+      "text": "sample string",
+      "hashtags": [
+        "sample string"
+      ],
+      "cta": "sample string",
+      "visual_prompt": "sample string"
+    },
+    "threads_post": {
+      "text": "sample string",
+      "hashtags": [
+        "sample string"
+      ],
+      "cta": "sample string",
+      "visual_prompt": "sample string"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/image.png"
+      }
+    ]
+  }
+}

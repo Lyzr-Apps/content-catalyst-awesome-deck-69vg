@@ -1,0 +1,148 @@
+{
+  "agent_name": "Content Strategy Manager",
+  "agent_id": "69998a162654671e44099325",
+  "description": "Coordinates trend research, keyword analysis, and blog drafting sub-agents; aggregates results into a unified content brief with SEO plan and headline options",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "content_brief_summary": "string",
+    "trending_topics": [
+      {
+        "topic": "string",
+        "relevance_score": "number",
+        "description": "string",
+        "source": "string"
+      }
+    ],
+    "content_gaps": [
+      {
+        "gap": "string",
+        "opportunity": "string",
+        "competition_level": "string"
+      }
+    ],
+    "primary_keyword": {
+      "keyword": "string",
+      "search_volume": "string",
+      "difficulty": "string",
+      "intent": "string"
+    },
+    "secondary_keywords": [
+      {
+        "keyword": "string",
+        "search_volume": "string",
+        "difficulty": "string",
+        "intent": "string",
+        "density_target": "string"
+      }
+    ],
+    "technical_seo": {
+      "meta_title": "string",
+      "meta_description": "string",
+      "url_slug": "string",
+      "schema_markup": "string",
+      "internal_links": [
+        "string"
+      ]
+    },
+    "blog_draft": {
+      "title": "string",
+      "meta_description": "string",
+      "introduction": "string",
+      "sections": [
+        {
+          "heading": "string",
+          "content": "string"
+        }
+      ],
+      "conclusion": "string",
+      "word_count": "number"
+    },
+    "headlines": [
+      {
+        "headline": "string",
+        "ctr_score": "number",
+        "reasoning": "string",
+        "emotional_trigger": "string"
+      }
+    ],
+    "placement_strategy": {
+      "title": "string",
+      "headings": "string",
+      "introduction": "string",
+      "body": "string",
+      "conclusion": "string"
+    }
+  },
+  "example_response": {
+    "content_brief_summary": "sample string",
+    "trending_topics": [
+      {
+        "topic": "sample string",
+        "relevance_score": 0,
+        "description": "sample string",
+        "source": "sample string"
+      }
+    ],
+    "content_gaps": [
+      {
+        "gap": "sample string",
+        "opportunity": "sample string",
+        "competition_level": "sample string"
+      }
+    ],
+    "primary_keyword": {
+      "keyword": "sample string",
+      "search_volume": "sample string",
+      "difficulty": "sample string",
+      "intent": "sample string"
+    },
+    "secondary_keywords": [
+      {
+        "keyword": "sample string",
+        "search_volume": "sample string",
+        "difficulty": "sample string",
+        "intent": "sample string",
+        "density_target": "sample string"
+      }
+    ],
+    "technical_seo": {
+      "meta_title": "sample string",
+      "meta_description": "sample string",
+      "url_slug": "sample string",
+      "schema_markup": "sample string",
+      "internal_links": [
+        "sample string"
+      ]
+    },
+    "blog_draft": {
+      "title": "sample string",
+      "meta_description": "sample string",
+      "introduction": "sample string",
+      "sections": [
+        {
+          "heading": "sample string",
+          "content": "sample string"
+        }
+      ],
+      "conclusion": "sample string",
+      "word_count": 0
+    },
+    "headlines": [
+      {
+        "headline": "sample string",
+        "ctr_score": 0,
+        "reasoning": "sample string",
+        "emotional_trigger": "sample string"
+      }
+    ],
+    "placement_strategy": {
+      "title": "sample string",
+      "headings": "sample string",
+      "introduction": "sample string",
+      "body": "sample string",
+      "conclusion": "sample string"
+    }
+  }
+}
